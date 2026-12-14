@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+!.env.backup.example
+.git
+node_modules

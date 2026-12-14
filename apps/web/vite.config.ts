@@ -18,7 +18,7 @@ function rootEnvDefines(): Record<string, string> {
   const parsed = dotenv.parse(readFileSync(envPath));
   return Object.fromEntries(
     Object.entries(parsed)
-      .filter(([key]) => key.startsWith('VITE_'))
+      .filter(([key]) => key.startsWith('VITE_') && !process.env[key])
       .map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
   );
 }
