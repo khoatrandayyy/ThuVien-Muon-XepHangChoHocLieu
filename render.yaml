@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: dt06-api
+    runtime: node
+    region: singapore
+    plan: free
+    healthCheckPath: /health
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter @dt06/shared build && pnpm --filter @dt06/api prisma:generate && pnpm --filter @dt06/api build
+    startCommand: pnpm --filter @dt06/api start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: TZ
+        value: Asia/Ho_Chi_Minh
+      - key: WEB_ORIGIN
+        sync: false
+      - key: SUPABASE_URL
+        value: https://vnzwrlxklkfaaphirmwh.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        value: ""
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false

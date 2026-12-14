@@ -9,7 +9,7 @@ import { configureApp } from './app.setup';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   configureApp(app);
-  const port = Number(process.env.API_PORT || 3000);
+  const port = Number(process.env.PORT || process.env.API_PORT || 3000);
   await app.listen(port);
   Logger.log(`API chạy tại http://localhost:${port} (env: ${envFile}, TZ: ${process.env.TZ})`, 'Bootstrap');
 }
